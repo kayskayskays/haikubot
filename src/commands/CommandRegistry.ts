@@ -3,9 +3,10 @@ import { CommandInteraction, REST, Routes } from 'discord.js';
 import { ClientWrapper } from '../client/ClientWrapper.js';
 
 export class CommandRegistry {
-  private readonly _registry: Map<string, Command<any>> = new Map();
+  private readonly _registry: Map<string, Command<CommandInteraction>> =
+    new Map();
 
-  constructor(cmds: Command<any>[]) {
+  constructor(cmds: Command<CommandInteraction>[]) {
     cmds.forEach((cmd) => this._registry.set(cmd.name(), cmd));
   }
 

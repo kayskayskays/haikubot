@@ -27,8 +27,8 @@ export class ClientWrapper {
     return this._idToKvs.get(guildId)!;
   }
 
-  public async login(token: string): Promise<any> {
-    return this._client.login(token);
+  public async login(token: string): Promise<void> {
+    await this._client.login(token);
   }
 }
 
