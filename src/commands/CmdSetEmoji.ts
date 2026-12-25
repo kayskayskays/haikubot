@@ -4,6 +4,7 @@ import {
   ChatInputCommandInteraction,
   SlashCommandBuilder,
 } from 'discord.js';
+import { FISH } from "../util/fish.js";
 
 export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
   name(): string {
@@ -29,7 +30,7 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
 
     const settingsRepo = store.settingsRepo;
     const oldSettings = settingsRepo.guildSettings();
-    const oldEmoji = oldSettings.emoji;
+    const oldEmoji = oldSettings.emoji ?? FISH;
 
     settingsRepo.setGuildSettings({
       ...oldSettings,
