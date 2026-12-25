@@ -9,8 +9,9 @@ the formatted haikus in a dedicated channel.
 
 - Automatic haiku detection.
 - Customisable haiku channel and emoji.
-- Message syllable counting, per-word syllable breakdowns.
-- Server-specific syllable count overrides and persistent server settings using SQLite.
+- Message syllable counting and per-word syllable breakdowns.
+- Server-specific syllable count overrides.
+- Persistent server settings using SQLite.
 - Reproducible builds with Nix.
 
 ## Commands
@@ -38,6 +39,9 @@ Right-click any message and navigate to the `Apps` menu to access the following 
 Haikubot can be self-hosted by creating a Discord application and bot through the
 [Discord Developer Portal](https://discord.com/developers/applications).
 
+Once the bot is created, navigate to the **Bot** tab and generate a bot token by clicking
+**Reset Token**. Copy the token and store it securely.
+
 ### Bot configuration
 
 Enable the **Message Content Intent** under Bot → Privileged Gateway Intents.
@@ -57,18 +61,20 @@ Grant the bot the following permissions:
 
 ### Environment variables
 
-The following environment variables must be configured before running Haikubot or deploying its commands.
+Haikubot requires the `DISCORD_TOKEN` environment variable for both running
+the bot and deploying its commands.
 
-| Variable        | Description            | Required by                   |
-| --------------- | ---------------------- | ----------------------------- |
-| `DISCORD_TOKEN` | Discord bot token      | `haikubot`, `haikubot-deploy` |
-| `CLIENT_ID`     | Discord application ID | `haikubot-deploy`             |
-
-Variables can be supplied through the process environment or a `.env` file in the current working directory:
+Supply the bot token through the process environment or a `.env` file in
+the current working directory:
 
 ```dotenv
 DISCORD_TOKEN=<bot_token>
-APPLICATION_ID=<app_id>
+```
+
+Never share your bot token or commit it to version control.
+
+```dotenv
+DISCORD_TOKEN=<bot_token>
 ```
 
 ### Using pnpm
@@ -100,8 +106,6 @@ nix run github:kayskayskays/haikubot
 
 Ensure the required environment variables are configured, or that a `.env`
 file exists in your current working directory.
-
-The SQLite database is also created in your current working directory.
 
 ## Configuration
 
