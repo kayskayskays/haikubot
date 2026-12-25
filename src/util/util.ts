@@ -7,6 +7,7 @@ type Haiku = Readonly<{
   secondLine: string[];
   thirdLine: string[];
 }>;
+
 type WordWithSyllables = Readonly<{
   word: string;
   syllables: number;
@@ -57,6 +58,20 @@ const wrapWordsWithSyllableCount = (
   });
 };
 
+type HaikuLine = keyof Haiku;
+
+type Boundary = Readonly<{
+  key: HaikuLine;
+  left: number;
+  right: number;
+}>;
+
+const HAIKU_BOUNDARIES: Boundary[] = [
+  { key: 'firstLine', left: 0, right: 5 },
+  { key: 'secondLine', left: 5, right: 12 },
+  { key: 'thirdLine', left: 12, right: 17 },
+];
+
 export const parseHaiku = (kvs: KeyValueStore, text: string) => {
   const wordsWithSyllables = cleanAndWrapWords(kvs, text);
   const count = countWrappedWordsSyllables(wordsWithSyllables);
@@ -86,17 +101,9 @@ export const parseHaiku = (kvs: KeyValueStore, text: string) => {
 
       const updatedCount = currentCount + w.syllables;
 
-      let key: keyof Haiku | null = null;
-      const validWordPredicate = (left: number, right: number) =>
-        left <= currentCount && updatedCount <= right;
-
-      if (validWordPredicate(0, 5)) {
-        key = 'firstLine';
-      } else if (validWordPredicate(5, 12)) {
-        key = 'secondLine';
-      } else if (validWordPredicate(12, 17)) {
-        key = 'thirdLine';
-      }
+      const key = HAIKU_BOUNDARIES.find(
+        ({ left, right }) => left <= currentCount && updatedCount <= right,
+      )?.key;
 
       if (!key) {
         return null;
