@@ -26,7 +26,11 @@ const createClient = () => {
       return;
     }
 
-    await registry.executeMatching(interaction.commandName, interaction);
+    try {
+      await registry.executeMatching(interaction.commandName, interaction);
+    } catch (e) {
+      console.error(`Command ${interaction.commandName} failed:`, e);
+    }
   });
 
   return cw;
