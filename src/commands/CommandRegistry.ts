@@ -1,5 +1,10 @@
 import { Command } from './Command.js';
-import { CommandInteraction, REST, Routes } from 'discord.js';
+import {
+  CommandInteraction,
+  REST,
+  RESTGetCurrentApplicationResult,
+  Routes,
+} from 'discord.js';
 import { ClientWrapper } from '../client/ClientWrapper.js';
 
 export class CommandRegistry {
@@ -23,14 +28,19 @@ export class CommandRegistry {
     this._registry.get(name)?.execute(interaction);
   }
 
-  async deployAll(token: string, clientId: string): Promise<void> {
+  async deployAll(token: string): Promise<void> {
     const rest = new REST({ version: '10' }).setToken(token);
+
+    const app = (await rest.get(
+      Routes.currentApplication(),
+    )) as RESTGetCurrentApplicationResult;
+
     const body = [...this._registry.values()].map((cmd) => cmd.data());
 
-    const result = await rest.put(Routes.applicationCommands(clientId), {
+    const result = await rest.put(Routes.applicationCommands(app.id), {
       body,
     });
 
-    console.log("Registered commands:", result);
+    console.log('Registered commands:', result);
   }
 }
