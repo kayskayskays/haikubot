@@ -112,7 +112,7 @@ export const parseHaiku = (kvs: KeyValueStore, text: string) => {
     {
       haiku: { firstLine: [], secondLine: [], thirdLine: [] },
       count: 0,
-    } as HaikuWithRunningCount,
+    },
   );
 
   return result?.haiku ?? null;
