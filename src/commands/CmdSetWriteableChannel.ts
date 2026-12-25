@@ -2,8 +2,6 @@ import { Command } from './Command.js';
 import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
 
 export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction> {
-  static readonly KEY: string = 'writeable-channel';
-
   name(): string {
     return 'set-channel';
   }
