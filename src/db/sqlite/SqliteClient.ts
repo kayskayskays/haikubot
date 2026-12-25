@@ -4,7 +4,7 @@ import {
   GuildSettingsRepository,
 } from '../GuildSettingsRepository.js';
 import Database from 'better-sqlite3';
-import { readFileSync } from "node:fs";
+import { readFileSync } from 'node:fs';
 
 export class SqliteClient
   implements SyllableOverrides, GuildSettingsRepository

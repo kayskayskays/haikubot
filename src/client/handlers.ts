@@ -1,7 +1,7 @@
 import { ChannelType, Events, Message } from 'discord.js';
 import { formatHaiku, parseHaiku } from '../util/util.js';
 import { ClientWrapper } from './ClientWrapper.js';
-import { FISH } from "../util/fish.js";
+import { FISH } from '../util/fish.js';
 
 const onLogin = (cw: ClientWrapper) => {
   const c = cw.client();

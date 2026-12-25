@@ -18,7 +18,7 @@ the formatted haikus in a dedicated channel.
 ### Slash commands
 
 | Command                  | Description                                       |
-|--------------------------|---------------------------------------------------|
+| ------------------------ | ------------------------------------------------- |
 | `/set-channel`           | Set the current channel as the haiku channel.     |
 | `/set-emoji`             | Set the emoji displayed when a haiku is detected. |
 | `/update-syllable-count` | Override the syllable count of a word.            |
@@ -29,13 +29,13 @@ the formatted haikus in a dedicated channel.
 Right-click any message and navigate to the `Apps` menu to access the following commands.
 
 | Command                    | Description                                              |
-|----------------------------|----------------------------------------------------------|
+| -------------------------- | -------------------------------------------------------- |
 | Count Syllables            | Count the total syllables in a message.                  |
 | Count Syllables (per word) | Display a breakdown of the syllable count for each word. |
 
 ## Self-hosting
 
-Haikubot can be self-hosted by creating a Discord application and bot through the 
+Haikubot can be self-hosted by creating a Discord application and bot through the
 [Discord Developer Portal](https://discord.com/developers/applications).
 
 ### Bot configuration
@@ -55,13 +55,12 @@ Grant the bot the following permissions:
 - Embed Links
 - Add Reactions
 
-
 ### Environment variables
 
 The following environment variables must be configured before running Haikubot or deploying its commands.
 
 | Variable        | Description            | Required by                   |
-|-----------------|------------------------|-------------------------------|
+| --------------- | ---------------------- | ----------------------------- |
 | `DISCORD_TOKEN` | Discord bot token      | `haikubot`, `haikubot-deploy` |
 | `CLIENT_ID`     | Discord application ID | `haikubot-deploy`             |
 
