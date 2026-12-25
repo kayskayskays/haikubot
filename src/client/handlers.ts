@@ -50,10 +50,10 @@ const onMessage = (cw: ClientWrapper) => {
     await msg.react('🇰');
     await msg.react('🇺');
 
-    const embedding = formatHaiku(msg.author.tag, msg.channel.name, haiku);
+    const embedding = formatHaiku(msg, haiku);
 
     if (channel?.type === ChannelType.GuildText) {
-      channel.send({ embeds: [embedding] });
+      await channel.send({ embeds: [embedding] });
     }
   });
 };

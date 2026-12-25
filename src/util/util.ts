@@ -1,6 +1,7 @@
 import isChinese from 'is-chinese';
 import { syllable } from 'syllable';
 import { KeyValueStore } from '../db/KeyValueStore.js';
+import { EmbedBuilder, Message } from 'discord.js';
 
 type Haiku = Readonly<{
   firstLine: string[];
@@ -125,10 +126,19 @@ export const parseHaiku = (kvs: KeyValueStore, text: string) => {
   return result?.haiku ?? null;
 };
 
-export const formatHaiku = (author: string, channel: string, haiku: Haiku) => {
-  return {
-    title: ':fish: Haiku Detected :fish:',
-    description: `${haiku.firstLine.join(' ')}\n${haiku.secondLine.join(' ')}\n${haiku.thirdLine.join(' ')}`,
-    footer: { text: `by ${author} in #${channel}` },
-  };
-};
+export const formatHaiku = (msg: Message, haiku: Haiku) =>
+  new EmbedBuilder()
+    .setAuthor({
+      name: msg.author.displayName,
+      iconURL: msg.author.displayAvatarURL(),
+    })
+    .setTitle(':fish: Haiku Detected :fish:')
+    .setURL(msg.url)
+    .setDescription(
+      [
+        haiku.firstLine.join(' '),
+        haiku.secondLine.join(' '),
+        haiku.thirdLine.join(' '),
+      ].join('\n'),
+    )
+    .setTimestamp(msg.createdAt);
