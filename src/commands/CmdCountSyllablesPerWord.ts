@@ -35,8 +35,8 @@ export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandI
     );
     const total = countWrappedWordsSyllables(wordsWithSyllables);
 
-    const response = wordsWithSyllables
-      .map((w) => `${w.word}: ${w.syllables}`)
+    const response = ['']
+      .concat(wordsWithSyllables.map((w) => `${w.word}: ${w.syllables}`))
       .concat(`\n**Total**: ${total}`)
       .join('\n');
 
