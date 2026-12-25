@@ -1,7 +1,6 @@
 import { ChannelType, Events, Message } from 'discord.js';
 import { formatHaiku, parseHaiku } from '../util/util.js';
 import { ClientWrapper } from './ClientWrapper.js';
-import { CmdSetWriteableChannel } from '../commands/CmdSetWriteableChannel.js';
 
 const onLogin = (cw: ClientWrapper) => {
   const c = cw.client();
@@ -23,14 +22,19 @@ const onMessage = (cw: ClientWrapper) => {
     }
 
     const guildId = msg.guildId;
-    const kvs = cw.keyValueStore(guildId);
 
-    const channelId = kvs.get(CmdSetWriteableChannel.KEY);
+    const store = cw.guildStore(guildId);
+    if (!store) {
+      console.error(`No guild store for guild '${guildId}'`);
+      return;
+    }
+
+    const channelId = store.settingsRepo.guildSettings().channelId;
     if (!channelId) {
       return;
     }
 
-    const haiku = parseHaiku(kvs, msg.content);
+    const haiku = parseHaiku(store.syllableOverrides, msg.content);
     if (!haiku) {
       return;
     }
@@ -44,7 +48,7 @@ const onMessage = (cw: ClientWrapper) => {
       return;
     }
 
-    for ( const emoji of [ '🇭', '🇦', '🇮', '🇰', '🇺' ] ) {
+    for (const emoji of ['🇭', '🇦', '🇮', '🇰', '🇺']) {
       await msg.react(emoji);
     }
 

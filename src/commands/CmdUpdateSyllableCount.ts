@@ -35,12 +35,12 @@ export class CmdUpdateSyllableCount extends Command<ChatInputCommandInteraction>
     const word = interaction.options.getString('word', true);
     const count = interaction.options.getInteger('count', true);
 
-    const kvs = this.keyValueStore(interaction);
-    if (!kvs) {
+    const store = this.guildStore(interaction);
+    if (!store) {
       return;
     }
 
-    kvs.set(word, String(count));
+    store.syllableOverrides.setSyllables(word, count);
 
     await interaction.reply({
       content: `Updated **${word}** → ${count} syllable(s).`,

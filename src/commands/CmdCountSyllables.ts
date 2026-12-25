@@ -24,13 +24,13 @@ export class CmdCountSyllables extends Command<MessageContextMenuCommandInteract
     const msg = interaction.targetMessage;
     const content = msg.content;
 
-    const kvs = this.keyValueStore(interaction);
-    if (!kvs) {
+    const store = this.guildStore(interaction);
+    if (!store) {
       return;
     }
 
     await interaction.reply({
-      content: `${countSyllables(kvs, content)} syllables.`,
+      content: `${countSyllables(store.syllableOverrides, content)} syllables.`,
       flags: MessageFlags.Ephemeral,
     });
   }

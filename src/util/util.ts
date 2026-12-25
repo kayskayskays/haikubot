@@ -1,7 +1,7 @@
 import isChinese from 'is-chinese';
 import { syllable } from 'syllable';
-import { KeyValueStore } from '../db/KeyValueStore.js';
 import { EmbedBuilder, Message } from 'discord.js';
+import { SyllableOverrides } from '../db/SyllableOverrides.js';
 
 type Haiku = Readonly<{
   firstLine: string[];
@@ -14,8 +14,8 @@ type WordWithSyllables = Readonly<{
   syllables: number;
 }>;
 
-export const countSyllables = (kvs: KeyValueStore, text: string) => {
-  return countWrappedWordsSyllables(cleanAndWrapWords(kvs, text));
+export const countSyllables = (overrides: SyllableOverrides, text: string) => {
+  return countWrappedWordsSyllables(cleanAndWrapWords(overrides, text));
 };
 
 export const countWrappedWordsSyllables = (
@@ -24,8 +24,11 @@ export const countWrappedWordsSyllables = (
   return wordsWithSyllables.reduce((count, w) => count + w.syllables, 0);
 };
 
-export const cleanAndWrapWords = (kvs: KeyValueStore, text: string) => {
-  return wrapWordsWithSyllableCount(kvs, cleanText(text));
+export const cleanAndWrapWords = (
+  overrides: SyllableOverrides,
+  text: string,
+) => {
+  return wrapWordsWithSyllableCount(overrides, cleanText(text));
 };
 
 const cleanText = (text: string) => {
@@ -49,12 +52,14 @@ const countSyllablesInWord = (word: string): number => {
 };
 
 const wrapWordsWithSyllableCount = (
-  kvs: KeyValueStore,
+  overrides: SyllableOverrides,
   words: string[],
 ): WordWithSyllables[] => {
   return words.map((word) => {
-    const kvsCount = kvs.get(word);
-    const syllables = kvsCount ? Number(kvsCount) : countSyllablesInWord(word);
+    const overriddenCount = overrides.syllables(word);
+    const syllables = overriddenCount
+      ? overriddenCount
+      : countSyllablesInWord(word);
     return { word, syllables };
   });
 };
@@ -73,8 +78,8 @@ const HAIKU_BOUNDARIES: Boundary[] = [
   { key: 'thirdLine', left: 12, right: 17 },
 ];
 
-export const parseHaiku = (kvs: KeyValueStore, text: string) => {
-  const wordsWithSyllables = cleanAndWrapWords(kvs, text);
+export const parseHaiku = (overrides: SyllableOverrides, text: string) => {
+  const wordsWithSyllables = cleanAndWrapWords(overrides, text);
   const count = countWrappedWordsSyllables(wordsWithSyllables);
 
   if (count !== 17) {

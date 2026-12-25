@@ -4,7 +4,9 @@ import { Client, Events, GatewayIntentBits } from 'discord.js';
 import { ClientWrapper } from './client/ClientWrapper.js';
 import { registerHandlers } from './client/handlers.js';
 import { COMMANDS } from './util/all-commands.js';
-import { SqlLiteClient } from './db/SqlLiteClient.js';
+import { SqliteClient } from './db/sqlite/SqliteClient.js';
+
+const DB = 'haikubot.db';
 
 const createClient = () => {
   const client = new Client({
@@ -15,7 +17,17 @@ const createClient = () => {
     ],
   });
 
-  const cw = new ClientWrapper(client, (id) => new SqlLiteClient(id));
+  const db = SqliteClient.open(DB);
+
+  const cw = new ClientWrapper(client, (id) => {
+    const sqliteClient = new SqliteClient(db, id);
+
+    return {
+      settingsRepo: sqliteClient,
+      syllableOverrides: sqliteClient,
+    };
+  });
+
   const registry = new CommandRegistry(COMMANDS);
   registry.setClientWrapper(cw);
 

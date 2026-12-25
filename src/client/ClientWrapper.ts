@@ -1,37 +1,33 @@
 import { Client } from 'discord.js';
-import { KeyValueStore } from '../db/KeyValueStore.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export class ClientWrapper {
   private readonly _client: Client;
-  private readonly _kvStoreFactory: ClientWrapper.KvStoreFactory;
+  private readonly _guildStoreFactory: (guildId: string) => GuildStore;
 
-  private readonly _idToKvs = new Map<string, KeyValueStore>();
+  private readonly _guildIdToStore = new Map<string, GuildStore>();
 
-  public constructor(
+  constructor(
     client: Client,
-    kvStoreFactory: ClientWrapper.KvStoreFactory,
+    guildStoreFactory: (guildId: string) => GuildStore,
   ) {
     this._client = client;
-    this._kvStoreFactory = kvStoreFactory;
+    this._guildStoreFactory = guildStoreFactory;
   }
 
-  public client(): Client {
+  client(): Client {
     return this._client;
   }
 
-  public keyValueStore(guildId: string): KeyValueStore {
-    if (!this._idToKvs.has(guildId)) {
-      this._idToKvs.set(guildId, this._kvStoreFactory(guildId));
+  guildStore(guildId: string): GuildStore {
+    if (!this._guildIdToStore.has(guildId)) {
+      this._guildIdToStore.set(guildId, this._guildStoreFactory(guildId));
     }
 
-    return this._idToKvs.get(guildId)!;
+    return this._guildIdToStore.get(guildId)!;
   }
 
-  public async login(token: string): Promise<void> {
+  async login(token: string): Promise<void> {
     await this._client.login(token);
   }
-}
-
-export namespace ClientWrapper {
-  export type KvStoreFactory = (guildId: string) => KeyValueStore;
 }

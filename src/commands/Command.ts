@@ -3,7 +3,7 @@ import {
   CommandInteraction,
 } from 'discord.js';
 import { ClientWrapper } from '../client/ClientWrapper.js';
-import { KeyValueStore } from '../db/KeyValueStore.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export abstract class Command<T extends CommandInteraction> {
   private _cw: ClientWrapper | undefined;
@@ -16,7 +16,7 @@ export abstract class Command<T extends CommandInteraction> {
     return this._cw;
   }
 
-  protected keyValueStore(interaction: T): KeyValueStore | undefined {
+  protected guildStore(interaction: T): GuildStore | undefined {
     const guildId = interaction.guildId;
 
     if (!guildId) {
@@ -24,12 +24,13 @@ export abstract class Command<T extends CommandInteraction> {
       return undefined;
     }
 
-    const kvs = this.clientWrapper()?.keyValueStore(guildId);
-    if (!kvs) {
-      console.error('No key value store found.');
+    const store = this.clientWrapper()?.guildStore(guildId);
+    if (!store) {
+      console.error('No guild store found.');
       return undefined;
     }
-    return kvs;
+
+    return store;
   }
 
   abstract name(): string;

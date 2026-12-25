@@ -24,16 +24,20 @@ export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandI
     const msg = interaction.targetMessage;
     const content = msg.content;
 
-    const kvs = this.keyValueStore(interaction);
-    if (!kvs) {
+    const store = this.guildStore(interaction);
+    if (!store) {
       return;
     }
 
-    const wordsWithSyllables = cleanAndWrapWords(kvs, content);
+    const wordsWithSyllables = cleanAndWrapWords(
+      store.syllableOverrides,
+      content,
+    );
     const total = countWrappedWordsSyllables(wordsWithSyllables);
+
     const response = wordsWithSyllables
       .map((w) => `${w.word}: ${w.syllables}`)
-      .concat(`Total: ${total}`)
+      .concat(`\n**Total**: ${total}`)
       .join('\n');
 
     await interaction.reply({

@@ -17,12 +17,17 @@ export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction>
   async execute(interaction: ChatInputCommandInteraction): Promise<void> {
     const channelId = interaction.channelId;
 
-    const kvs = this.keyValueStore(interaction);
-    if (!kvs) {
+    const store = this.guildStore(interaction);
+    if (!store) {
       return;
     }
 
-    kvs.set(CmdSetWriteableChannel.KEY, channelId);
+    const settingsRepo = store.settingsRepo;
+
+    settingsRepo.setGuildSettings({
+      ...settingsRepo.guildSettings(),
+      channelId,
+    });
 
     await interaction.reply('Success!');
   }
