@@ -21,7 +21,12 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
   }
 
   async execute(interaction: ChatInputCommandInteraction): Promise<void> {
-    const emoji = interaction.options.getString('emoji');
+    const input = interaction.options.getString('emoji', true);
+    const name = input.replace(/^:|:$/g, '');
+
+    const emoji = interaction.guild?.emojis.cache
+        .find((e) => e.name === name)
+        ?.toString() ?? input;
 
     const store = this.guildStore(interaction);
     if (!store) {
