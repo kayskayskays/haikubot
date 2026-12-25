@@ -4,6 +4,7 @@ import {
   GuildSettingsRepository,
 } from '../GuildSettingsRepository.js';
 import Database from 'better-sqlite3';
+import { readFileSync } from "node:fs";
 
 export class SqliteClient
   implements SyllableOverrides, GuildSettingsRepository
@@ -11,20 +12,10 @@ export class SqliteClient
   static open(path: string): Database.Database {
     const db = new Database(path);
 
-    db.exec(`
-            CREATE TABLE IF NOT EXISTS syllable_overrides (
-                guild_id TEXT NOT NULL,
-                word TEXT NOT NULL,
-                syllables INTEGER NOT NULL CHECK (syllables > 0),
-                PRIMARY KEY (guild_id, word)
-            );
+    const schemaUrl = new URL('./schema.sql', import.meta.url);
+    const schema = readFileSync(schemaUrl, 'utf8');
 
-            CREATE TABLE IF NOT EXISTS guild_settings (
-                guild_id TEXT PRIMARY KEY NOT NULL,
-                channel_id TEXT,
-                reaction_emoji TEXT
-            );
-        `);
+    db.exec(schema);
 
     return db;
   }
