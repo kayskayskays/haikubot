@@ -1,7 +1,7 @@
 import { Client } from 'discord.js';
 import { GuildStore } from '../db/GuildStore.js';
 
-export class ClientWrapper {
+export class Haikubot {
   private readonly _client: Client;
   private readonly _guildStoreFactory: (guildId: string) => GuildStore;
 

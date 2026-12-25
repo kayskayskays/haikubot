@@ -5,7 +5,7 @@ import {
   RESTGetCurrentApplicationResult,
   Routes,
 } from 'discord.js';
-import { ClientWrapper } from '../client/ClientWrapper.js';
+import { Haikubot } from '../client/Haikubot.js';
 
 export class CommandRegistry {
   private readonly _registry: Map<string, Command<CommandInteraction>> =
@@ -15,9 +15,9 @@ export class CommandRegistry {
     cmds.forEach((cmd) => this._registry.set(cmd.name(), cmd));
   }
 
-  setClientWrapper(cw: ClientWrapper) {
-    for (const value of this._registry.values()) {
-      value.setClientWrapper(cw);
+  setHaikubot(bot: Haikubot) {
+    for (const cmd of this._registry.values()) {
+      cmd.setHaikubot(bot);
     }
   }
 

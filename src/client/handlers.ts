@@ -1,16 +1,16 @@
 import { ChannelType, EmbedBuilder, Events, Message } from 'discord.js';
 import { Haiku, parseHaiku } from '../haiku/haiku.js';
-import { ClientWrapper } from './ClientWrapper.js';
+import { Haikubot } from './Haikubot.js';
 import { FISH } from '../util/fish.js';
 
-const onLogin = (cw: ClientWrapper) => {
-  const c = cw.client();
-  c.once(Events.ClientReady, (c) =>
+const onLogin = (bot: Haikubot) => {
+  const client = bot.client();
+  client.once(Events.ClientReady, (c) =>
     console.log(`Logged in as ${c.user.displayName}.`),
   );
 };
 
-const onMessage = (cw: ClientWrapper) => {
+const onMessage = (cw: Haikubot) => {
   const c = cw.client();
 
   c.on(Events.MessageCreate, async (msg: Message) => {
@@ -81,7 +81,7 @@ const buildHaikuEmbedding = (msg: Message, emoji: string, haiku: Haiku) =>
     )
     .setTimestamp(msg.createdAt);
 
-export const registerHandlers = (cw: ClientWrapper) => {
+export const registerHandlers = (cw: Haikubot) => {
   onLogin(cw);
   onMessage(cw);
 };

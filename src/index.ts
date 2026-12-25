@@ -1,14 +1,14 @@
 import 'dotenv/config';
 import { CommandRegistry } from './commands/CommandRegistry.js';
 import { Client, Events, GatewayIntentBits } from 'discord.js';
-import { ClientWrapper } from './client/ClientWrapper.js';
+import { Haikubot } from './client/Haikubot.js';
 import { registerHandlers } from './client/handlers.js';
 import { COMMANDS } from './util/all-commands.js';
 import { SqliteClient } from './db/sqlite/SqliteClient.js';
 
 const DB = 'haikubot.db';
 
-const createClient = () => {
+const createBot = () => {
   const client = new Client({
     intents: [
       GatewayIntentBits.Guilds,
@@ -19,7 +19,7 @@ const createClient = () => {
 
   const db = SqliteClient.open(DB);
 
-  const cw = new ClientWrapper(client, (id) => {
+  const bot = new Haikubot(client, (id) => {
     const sqliteClient = new SqliteClient(db, id);
 
     return {
@@ -29,9 +29,9 @@ const createClient = () => {
   });
 
   const registry = new CommandRegistry(COMMANDS);
-  registry.setClientWrapper(cw);
+  registry.setHaikubot(bot);
 
-  registerHandlers(cw);
+  registerHandlers(bot);
 
   client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isCommand()) {
@@ -45,17 +45,12 @@ const createClient = () => {
     }
   });
 
-  return cw;
+  return bot;
 };
 
-const run = async () => {
-  const token = process.env.DISCORD_TOKEN;
-  if (!token) {
-    throw new Error('No token provided for the bot.');
-  }
+const token = process.env.DISCORD_TOKEN;
+if (!token) {
+  throw new Error('No token provided for the bot.');
+}
 
-  const cw = createClient();
-  await cw.login(token);
-};
-
-await run();
+await createBot().login(token);
