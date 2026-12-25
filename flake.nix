@@ -14,63 +14,19 @@
         pkgs = import nixpkgs {
           inherit system;
         };
+
+        dependencies = import ./nix/dependencies.nix {
+          inherit pkgs;
+        };
       in
       {
         formatter = pkgs.nixfmt;
 
-        packages.default =
-          let
-            pnpmDeps = pkgs.fetchPnpmDeps {
-              pname = "haikubot";
-              version = "1.0.0";
-              src = ./.;
-
-              pnpm = pkgs.pnpm_10;
-              fetcherVersion = 3;
-              hash = "sha256-7NXn0zykBcImbRc7SmbxVr9cW7i7jogLD+X512C4NU4=";
-            };
-          in
-          pkgs.stdenv.mkDerivation {
-            pname = "haikubot";
-            version = "1.0.0";
-            src = ./.;
-
-            inherit pnpmDeps;
-
-            nativeBuildInputs =
-              (with pkgs; [
-                nodejs_24
-                pnpm_10
-                pnpmConfigHook
-                makeWrapper
-                python3
-              ])
-              ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-                pkgs.darwin.cctools
-              ];
-
-            npm_config_build_from_source = "true";
-            npm_config_nodedir = "${pkgs.nodejs_24}";
-
-            buildPhase = ''
-              pnpm rebuild better-sqlite3
-              pnpm build
-            '';
-
-            installPhase = ''
-              mkdir -p "$out/lib/haikubot" "$out/bin"
-
-              cp -r dist node_modules package.json "$out/lib/haikubot/"
-
-              makeWrapper ${pkgs.nodejs_24}/bin/node "$out/bin/haikubot" \
-                --add-flags "$out/lib/haikubot/dist/index.js"
-
-              makeWrapper ${pkgs.nodejs_24}/bin/node "$out/bin/haikubot-deploy" \
-                --add-flags "$out/lib/haikubot/dist/util/deploy-commands.js"
-            '';
-
-            meta.mainProgram = "haikubot";
+        packages = {
+          default = import ./nix/package.nix {
+            inherit pkgs dependencies;
           };
+        };
 
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
