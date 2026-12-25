@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp src/db/sqlite/schema.sql dist/db/sqlite/schema.sql",
     "watch": "tsc --watch",
     "start": "node --experimental-specifier-resolution=node dist/index.js",
     "deploy-commands": "pnpm build && node dist/util/deploy-commands.js",
