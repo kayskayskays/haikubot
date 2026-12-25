@@ -30,7 +30,7 @@ export class CmdListSyllableCountOverrides extends Command<ChatInputCommandInter
       .join('\n');
 
     await interaction.reply({
-      content: response,
+      content: response || 'No syllable overrides found.',
       flags: MessageFlags.Ephemeral,
     });
   }
