@@ -43,7 +43,7 @@ export class CmdUpdateSyllableCount extends Command<ChatInputCommandInteraction>
     store.syllableOverrides.setSyllables(word, count);
 
     await interaction.reply({
-      content: `Updated **${word}** → ${count} syllable(s).`,
+      content: `**${word}** → ${count} syllable(s)`,
     });
   }
 }

@@ -43,7 +43,7 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
     });
 
     await interaction.reply({
-      content: `Updated ${oldEmoji} → ${emoji}.`,
+      content: `${oldEmoji} → ${emoji}`,
     });
   }
 }
