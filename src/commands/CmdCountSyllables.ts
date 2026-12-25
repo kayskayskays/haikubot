@@ -5,7 +5,7 @@ import {
   MessageContextMenuCommandInteraction,
   MessageFlags,
 } from 'discord.js';
-import { countSyllables } from '../util/util.js';
+import { countSyllables } from '../haiku/words.js';
 
 export class CmdCountSyllables extends Command<MessageContextMenuCommandInteraction> {
   name(): string {

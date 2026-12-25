@@ -1,5 +1,5 @@
-import { ChannelType, Events, Message } from 'discord.js';
-import { formatHaiku, parseHaiku } from '../util/util.js';
+import { ChannelType, EmbedBuilder, Events, Message } from 'discord.js';
+import { Haiku, parseHaiku } from '../haiku/haiku.js';
 import { ClientWrapper } from './ClientWrapper.js';
 import { FISH } from '../util/fish.js';
 
@@ -56,13 +56,30 @@ const onMessage = (cw: ClientWrapper) => {
     }
 
     const emoji = guildSettings.emoji ?? FISH;
-    const embedding = formatHaiku(msg, emoji, haiku);
+    const embedding = buildHaikuEmbedding(msg, emoji, haiku);
 
     if (channel?.type === ChannelType.GuildText) {
       await channel.send({ embeds: [embedding] });
     }
   });
 };
+
+const buildHaikuEmbedding = (msg: Message, emoji: string, haiku: Haiku) =>
+  new EmbedBuilder()
+    .setAuthor({
+      name: msg.author.displayName,
+      iconURL: msg.author.displayAvatarURL(),
+    })
+    .setTitle(`${emoji} Haiku Detected ${emoji}`)
+    .setURL(msg.url)
+    .setDescription(
+      [
+        haiku.firstLine.join(' '),
+        haiku.secondLine.join(' '),
+        haiku.thirdLine.join(' '),
+      ].join('\n'),
+    )
+    .setTimestamp(msg.createdAt);
 
 export const registerHandlers = (cw: ClientWrapper) => {
   onLogin(cw);

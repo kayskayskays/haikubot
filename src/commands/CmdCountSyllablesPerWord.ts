@@ -5,7 +5,7 @@ import {
   MessageFlags,
 } from 'discord.js';
 import { Command } from './Command.js';
-import { cleanAndWrapWords, countWrappedWordsSyllables } from '../util/util.js';
+import { extractCountedWords, sumSyllables } from '../haiku/words.js';
 
 export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandInteraction> {
   name(): string {
@@ -29,11 +29,11 @@ export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandI
       return;
     }
 
-    const wordsWithSyllables = cleanAndWrapWords(
+    const wordsWithSyllables = extractCountedWords(
       store.syllableOverrides,
       content,
     );
-    const total = countWrappedWordsSyllables(wordsWithSyllables);
+    const total = sumSyllables(wordsWithSyllables);
 
     const response = ['']
       .concat(wordsWithSyllables.map((w) => `${w.word}: ${w.syllables}`))
