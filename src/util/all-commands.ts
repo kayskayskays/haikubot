@@ -3,6 +3,7 @@ import { CmdCountSyllablesPerWord } from '../commands/CmdCountSyllablesPerWord.j
 import { CmdSetWriteableChannel } from '../commands/CmdSetWriteableChannel.js';
 import { CmdUpdateSyllableCount } from '../commands/CmdUpdateSyllableCount.js';
 import { CmdListSyllableCountOverrides } from '../commands/CmdListSyllableCountOverrides.js';
+import { CmdSetEmoji } from '../commands/CmdSetEmoji.js';
 
 export const COMMANDS = [
   new CmdCountSyllables(),
@@ -10,4 +11,5 @@ export const COMMANDS = [
   new CmdSetWriteableChannel(),
   new CmdUpdateSyllableCount(),
   new CmdListSyllableCountOverrides(),
+  new CmdSetEmoji(),
 ];

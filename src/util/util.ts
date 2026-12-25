@@ -131,13 +131,13 @@ export const parseHaiku = (overrides: SyllableOverrides, text: string) => {
   return result?.haiku ?? null;
 };
 
-export const formatHaiku = (msg: Message, haiku: Haiku) =>
+export const formatHaiku = (msg: Message, emoji: string, haiku: Haiku) =>
   new EmbedBuilder()
     .setAuthor({
       name: msg.author.displayName,
       iconURL: msg.author.displayAvatarURL(),
     })
-    .setTitle(':fish: Haiku Detected :fish:')
+    .setTitle(`${emoji} Haiku Detected ${emoji}`)
     .setURL(msg.url)
     .setDescription(
       [

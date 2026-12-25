@@ -1,5 +1,9 @@
 import { Command } from './Command.js';
-import { ChatInputCommandInteraction, MessageFlags, SlashCommandBuilder, } from 'discord.js';
+import {
+  ChatInputCommandInteraction,
+  MessageFlags,
+  SlashCommandBuilder,
+} from 'discord.js';
 
 export class CmdListSyllableCountOverrides extends Command<ChatInputCommandInteraction> {
   name(): string {

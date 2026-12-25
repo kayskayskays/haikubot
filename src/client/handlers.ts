@@ -29,7 +29,9 @@ const onMessage = (cw: ClientWrapper) => {
       return;
     }
 
-    const channelId = store.settingsRepo.guildSettings().channelId;
+    const guildSettings = store.settingsRepo.guildSettings();
+
+    const channelId = guildSettings.channelId;
     if (!channelId) {
       return;
     }
@@ -52,7 +54,8 @@ const onMessage = (cw: ClientWrapper) => {
       await msg.react(emoji);
     }
 
-    const embedding = formatHaiku(msg, haiku);
+    const emoji = guildSettings.emoji ?? '🐟';
+    const embedding = formatHaiku(msg, emoji, haiku);
 
     if (channel?.type === ChannelType.GuildText) {
       await channel.send({ embeds: [embedding] });
