@@ -44,11 +44,9 @@ const onMessage = (cw: ClientWrapper) => {
       return;
     }
 
-    await msg.react('🇭');
-    await msg.react('🇦');
-    await msg.react('🇮');
-    await msg.react('🇰');
-    await msg.react('🇺');
+    for ( const emoji of [ '🇭', '🇦', '🇮', '🇰', '🇺' ] ) {
+      await msg.react(emoji);
+    }
 
     const embedding = formatHaiku(msg, haiku);
 
