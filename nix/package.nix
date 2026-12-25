@@ -3,7 +3,7 @@
 pkgs.stdenv.mkDerivation {
   pname = "haikubot";
   version = "1.0.0";
-  src = "../.";
+  src = ../.;
 
   nativeBuildInputs = with pkgs; [
     nodejs_24
@@ -20,7 +20,7 @@ pkgs.stdenv.mkDerivation {
   installPhase = ''
     mkdir -p "$out/lib/haikubot" "$out/bin"
 
-    cp -r dist node_modules package.json "$out/lib/haikubot/"
+    cp -r dist package.json "$out/lib/haikubot/"
 
     ln -s ${dependencies}/node_modules "$out/lib/haikubot/node_modules"
 
