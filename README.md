@@ -73,10 +73,6 @@ DISCORD_TOKEN=<bot_token>
 
 Never share your bot token or commit it to version control.
 
-```dotenv
-DISCORD_TOKEN=<bot_token>
-```
-
 ### Using pnpm
 
 Requires Node.js 24.17+ and pnpm 10.26+.
