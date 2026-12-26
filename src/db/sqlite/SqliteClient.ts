@@ -79,7 +79,7 @@ export class SqliteClient
         `
                 INSERT INTO syllable_overrides (guild_id, word, syllables)
                 values(?, ?, ?)
-                ON CONFLICT (guild_od, word)
+                ON CONFLICT (guild_id, word)
                 DO UPDATE SET syllables = excluded.syllables
             `,
       )
