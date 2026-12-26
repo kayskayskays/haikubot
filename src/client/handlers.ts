@@ -2,6 +2,7 @@ import { ChannelType, EmbedBuilder, Events, Message } from 'discord.js';
 import { Haiku, parseHaiku } from '../haiku/haiku.js';
 import { Haikubot } from './Haikubot.js';
 import { FISH } from '../util/fish.js';
+import { CommandRegistry } from "../commands/CommandRegistry.js";
 
 const onLogin = (bot: Haikubot) => {
   const client = bot.client();
@@ -10,10 +11,10 @@ const onLogin = (bot: Haikubot) => {
   );
 };
 
-const onMessage = (cw: Haikubot) => {
-  const c = cw.client();
+const onMessage = (bot: Haikubot) => {
+  const client = bot.client();
 
-  c.on(Events.MessageCreate, async (msg: Message) => {
+  client.on(Events.MessageCreate, async (msg: Message) => {
     if (!msg.inGuild()) {
       return;
     }
@@ -24,7 +25,7 @@ const onMessage = (cw: Haikubot) => {
 
     const guildId = msg.guildId;
 
-    const store = cw.guildStore(guildId);
+    const store = bot.guildStore(guildId);
     if (!store) {
       console.error(`No guild store for guild '${guildId}'`);
       return;
@@ -42,7 +43,7 @@ const onMessage = (cw: Haikubot) => {
       return;
     }
 
-    const channel = await c.channels
+    const channel = await client.channels
       .fetch(channelId)
       .catch((e) => console.error(e));
 
@@ -65,23 +66,40 @@ const onMessage = (cw: Haikubot) => {
 };
 
 const buildHaikuEmbedding = (msg: Message, emoji: string, haiku: Haiku) =>
-  new EmbedBuilder()
-    .setAuthor({
-      name: msg.author.displayName,
-      iconURL: msg.author.displayAvatarURL(),
-    })
-    .setTitle(`${emoji} Haiku Detected ${emoji}`)
-    .setURL(msg.url)
-    .setDescription(
-      [
-        haiku.firstLine.join(' '),
-        haiku.secondLine.join(' '),
-        haiku.thirdLine.join(' '),
-      ].join('\n'),
-    )
-    .setTimestamp(msg.createdAt);
+    new EmbedBuilder()
+        .setAuthor({
+            name: msg.author.displayName,
+            iconURL: msg.author.displayAvatarURL(),
+        })
+        .setTitle(`${emoji} Haiku Detected ${emoji}`)
+        .setURL(msg.url)
+        .setDescription(
+            [
+                haiku.firstLine.join(' '),
+                haiku.secondLine.join(' '),
+                haiku.thirdLine.join(' '),
+            ].join('\n'),
+        )
+        .setTimestamp(msg.createdAt);
 
-export const registerHandlers = (cw: Haikubot) => {
-  onLogin(cw);
-  onMessage(cw);
+const onInteraction = (bot: Haikubot, registry: CommandRegistry) => {
+    const client = bot.client();
+
+    client.on(Events.InteractionCreate, async (interaction) => {
+        if (!interaction.isCommand()) {
+            return;
+        }
+
+        try {
+            await registry.executeMatching(interaction.commandName, interaction);
+        } catch (e) {
+            console.error(`Command ${interaction.commandName} failed:`, e);
+        }
+    });
+};
+
+export const registerHandlers = (bot: Haikubot, registry: CommandRegistry) => {
+  onLogin(bot);
+  onMessage(bot);
+  onInteraction(bot, registry)
 };

@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { CommandRegistry } from './commands/CommandRegistry.js';
-import { Client, Events, GatewayIntentBits } from 'discord.js';
+import { Client, GatewayIntentBits } from 'discord.js';
 import { Haikubot } from './client/Haikubot.js';
 import { registerHandlers } from './client/handlers.js';
 import { COMMANDS } from './util/all-commands.js';
@@ -31,19 +31,7 @@ const createBot = () => {
   const registry = new CommandRegistry(COMMANDS);
   registry.setHaikubot(bot);
 
-  registerHandlers(bot);
-
-  client.on(Events.InteractionCreate, async (interaction) => {
-    if (!interaction.isCommand()) {
-      return;
-    }
-
-    try {
-      await registry.executeMatching(interaction.commandName, interaction);
-    } catch (e) {
-      console.error(`Command ${interaction.commandName} failed:`, e);
-    }
-  });
+  registerHandlers(bot, registry);
 
   return bot;
 };
