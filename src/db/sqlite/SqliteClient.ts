@@ -155,6 +155,6 @@ export class SqliteClient
       );
 
       db.prepare(`DELETE FROM guild_settings WHERE guild_id = ?`).run(guildId);
-    });
+    })();
   }
 }
