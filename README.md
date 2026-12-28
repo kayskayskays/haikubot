@@ -18,12 +18,13 @@ the formatted haikus in a dedicated channel.
 
 ### Slash commands
 
-| Command               | Description                                       |
-| --------------------- | ------------------------------------------------- |
-| `/set-channel`        | Set the current channel as the haiku channel.     |
-| `/set-emoji`          | Set the emoji displayed when a haiku is detected. |
-| `/override-syllables` | Override the syllable count of a word.            |
-| `/list-overrides`     | List the server's syllable count overrides.       |
+| Command               | Description                                                                                 |
+|-----------------------|---------------------------------------------------------------------------------------------|
+| `/set-channel`        | Set the current channel as the haiku channel.                                               |
+| `/set-emoji`          | Set the emoji displayed when a haiku is detected, for your user. Overrides the guild emoji. |
+| `/set-guild-emoji`    | Set the emoji displayed when a haiku is detected, for the guild.                            |
+| `/override-syllables` | Override the syllable count of a word.                                                      |
+| `/list-overrides`     | List the server's syllable count overrides.                                                 |
 
 ### Message commands
 
