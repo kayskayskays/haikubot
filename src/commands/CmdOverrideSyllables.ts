@@ -40,7 +40,7 @@ export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
       return;
     }
 
-    store.syllableOverrides.setSyllables(word, count);
+    store.syllableOverrides.overrideSyllables(word, count);
 
     await interaction.reply({
       content: `**${word}** → ${count} syllable(s)`,

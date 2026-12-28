@@ -73,7 +73,7 @@ export class SqliteClient
     return row?.syllables ?? null;
   }
 
-  setSyllables(word: string, syllables: number): void {
+  overrideSyllables(word: string, syllables: number): void {
     this._db
       .prepare(
         `
