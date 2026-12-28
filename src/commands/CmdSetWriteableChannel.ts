@@ -1,5 +1,9 @@
 import { Command } from './Command.js';
-import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
+import {
+  ChatInputCommandInteraction,
+  PermissionFlagsBits,
+  SlashCommandBuilder,
+} from 'discord.js';
 import { GuildStore } from '../db/GuildStore.js';
 
 export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction> {
@@ -10,7 +14,8 @@ export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction>
   data() {
     return new SlashCommandBuilder()
       .setName(this.name())
-      .setDescription('Sets the current channel for the bot to write to.');
+      .setDescription('Sets the current channel for the bot to write to.')
+      .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild);
   }
 
   async executeWithStore(
