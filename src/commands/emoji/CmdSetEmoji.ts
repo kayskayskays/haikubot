@@ -10,9 +10,7 @@ import {
 import { GuildStore } from '../../db/GuildStore.js';
 import { FISH } from '../../util/fish.js';
 
-export abstract class CmdSetEmoji<
-  S = void,
-> extends Command<ChatInputCommandInteraction> {
+export abstract class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
   private static readonly UNICODE_EMOJI = /^\p{RGI_Emoji}$/v;
   private static readonly GUILD_EMOJI = /^<a?:\w+:\d+>$/;
 
@@ -26,14 +24,10 @@ export abstract class CmdSetEmoji<
   }
 
   abstract setEmoji(
-    guildStore: GuildStore,
+    store: GuildStore,
     emoji: string,
-    state: S,
-  ): string | null;
-
-  protected abstract restoreStateFromInteraction(
     interaction: ChatInputCommandInteraction,
-  ): S;
+  ): string | null;
 
   protected isEphemeral(): boolean {
     return false;
@@ -44,8 +38,6 @@ export abstract class CmdSetEmoji<
     store: GuildStore,
   ): Promise<void> {
     const input = interaction.options.getString('emoji', true).trim();
-
-    const state = this.restoreStateFromInteraction(interaction);
 
     const emoji = await CmdSetEmoji.emoji(input, interaction.guild);
     if (!emoji) {
@@ -58,7 +50,7 @@ export abstract class CmdSetEmoji<
       return;
     }
 
-    const oldEmoji = this.setEmoji(store, emoji, state) ?? FISH;
+    const oldEmoji = this.setEmoji(store, emoji, interaction) ?? FISH;
 
     await interaction.reply({
       content: `${oldEmoji} → ${emoji}`,

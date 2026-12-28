@@ -92,7 +92,7 @@ const onInteraction = (bot: Haikubot, registry: CommandRegistry) => {
     }
 
     try {
-      await registry.executeMatching(interaction.commandName, interaction);
+      await registry.executeMatching(bot, interaction.commandName, interaction);
     } catch (e) {
       console.error(`Command ${interaction.commandName} failed:`, e);
     }

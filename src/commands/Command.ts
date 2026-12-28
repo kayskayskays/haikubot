@@ -6,17 +6,7 @@ import { Haikubot } from '../client/Haikubot.js';
 import { GuildStore } from '../db/GuildStore.js';
 
 export abstract class Command<T extends CommandInteraction> {
-  private _bot: Haikubot | undefined;
-
-  setHaikubot(bot: Haikubot): void {
-    this._bot = bot;
-  }
-
-  protected haikubot(): Haikubot | undefined {
-    return this._bot;
-  }
-
-  protected guildStore(interaction: T): GuildStore | undefined {
+  protected guildStore(bot: Haikubot, interaction: T): GuildStore | undefined {
     const guildId = interaction.guildId;
 
     if (!guildId) {
@@ -24,30 +14,24 @@ export abstract class Command<T extends CommandInteraction> {
       return undefined;
     }
 
-    const store = this.haikubot()?.guildStore(guildId);
-    if (!store) {
-      console.error('No guild store found.');
-      return undefined;
-    }
-
-    return store;
+    return bot.guildStore(guildId);
   }
 
   abstract name(): string;
 
   abstract data(): ApplicationCommandDataResolvable;
 
-  async execute(interaction: T): Promise<void> {
-    const guildStore = this.guildStore(interaction);
-    if (!guildStore) {
+  async execute(bot: Haikubot, interaction: T): Promise<void> {
+    const store = this.guildStore(bot, interaction);
+    if (!store) {
       return;
     }
 
-    return this.executeWithStore(interaction, guildStore);
+    return this.executeWithStore(interaction, store);
   }
 
   protected abstract executeWithStore(
     interaction: T,
-    guildStore: GuildStore,
+    store: GuildStore,
   ): Promise<void>;
 }

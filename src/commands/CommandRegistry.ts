@@ -15,17 +15,12 @@ export class CommandRegistry {
     cmds.forEach((cmd) => this._registry.set(cmd.name(), cmd));
   }
 
-  setHaikubot(bot: Haikubot) {
-    for (const cmd of this._registry.values()) {
-      cmd.setHaikubot(bot);
-    }
-  }
-
   async executeMatching(
+    bot: Haikubot,
     name: string,
     interaction: CommandInteraction,
   ): Promise<void> {
-    return this._registry.get(name)?.execute(interaction);
+    return this._registry.get(name)?.execute(bot, interaction);
   }
 
   async deployAll(token: string): Promise<void> {

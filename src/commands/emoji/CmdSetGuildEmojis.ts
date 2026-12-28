@@ -29,6 +29,4 @@ export class CmdSetGuildEmoji extends CmdSetEmoji {
 
     return oldEmoji;
   }
-
-  protected restoreStateFromInteraction(): void {}
 }

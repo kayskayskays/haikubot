@@ -2,12 +2,18 @@ import { CmdSetEmoji } from './CmdSetEmoji.js';
 import { GuildStore } from '../../db/GuildStore.js';
 import { ChatInputCommandInteraction } from 'discord.js';
 
-export class CmdSetUserEmoji extends CmdSetEmoji<string> {
+export class CmdSetUserEmoji extends CmdSetEmoji {
   name(): string {
     return 'set-emoji';
   }
 
-  setEmoji(store: GuildStore, emoji: string, userId: string): string | null {
+  setEmoji(
+    store: GuildStore,
+    emoji: string,
+    interaction: ChatInputCommandInteraction,
+  ): string | null {
+    const userId = interaction.user.id;
+
     const userSettingsRepo = store.userSettingsRepo();
 
     const userSettings = userSettingsRepo.userSettings(userId);
@@ -19,12 +25,6 @@ export class CmdSetUserEmoji extends CmdSetEmoji<string> {
     });
 
     return oldEmoji;
-  }
-
-  protected restoreStateFromInteraction(
-    interaction: ChatInputCommandInteraction,
-  ): string {
-    return interaction.user.id;
   }
 
   protected isEphemeral(): boolean {
