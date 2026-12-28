@@ -27,7 +27,7 @@ export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandI
     const content = msg.content;
 
     const wordsWithSyllables = extractCountedWords(
-      store.syllableOverrides,
+      store.syllableOverrides(),
       content,
     );
     const total = sumSyllables(wordsWithSyllables);

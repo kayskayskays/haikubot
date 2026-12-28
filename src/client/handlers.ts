@@ -31,15 +31,15 @@ const onMessage = (bot: Haikubot) => {
       return;
     }
 
-    const guildSettings = store.guildSettingsRepo.guildSettings();
-    const userSettings = store.userSettingsRepo.userSettings(msg.author.id);
+    const guildSettings = store.guildSettingsRepo().guildSettings();
+    const userSettings = store.userSettingsRepo().userSettings(msg.author.id);
 
     const channelId = guildSettings.channelId;
     if (!channelId) {
       return;
     }
 
-    const haiku = parseHaiku(store.syllableOverrides, msg.content);
+    const haiku = parseHaiku(store.syllableOverrides(), msg.content);
     if (!haiku) {
       return;
     }
@@ -99,8 +99,17 @@ const onInteraction = (bot: Haikubot, registry: CommandRegistry) => {
   });
 };
 
+const onGuildDelete = (bot: Haikubot) => {
+  const client = bot.client();
+
+  client.on(Events.GuildDelete, (guild) => {
+    bot.guildStore(guild.id).delete();
+  });
+};
+
 export const registerHandlers = (bot: Haikubot, registry: CommandRegistry) => {
   onLogin(bot);
   onMessage(bot);
   onInteraction(bot, registry);
+  onGuildDelete(bot);
 };

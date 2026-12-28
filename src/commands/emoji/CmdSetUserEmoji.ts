@@ -8,7 +8,7 @@ export class CmdSetUserEmoji extends CmdSetEmoji<string> {
   }
 
   setEmoji(store: GuildStore, emoji: string, userId: string): string | null {
-    const userSettingsRepo = store.userSettingsRepo;
+    const userSettingsRepo = store.userSettingsRepo();
 
     const userSettings = userSettingsRepo.userSettings(userId);
     const oldEmoji = userSettings.emoji;

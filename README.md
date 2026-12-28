@@ -19,7 +19,7 @@ the formatted haikus in a dedicated channel.
 ### Slash commands
 
 | Command               | Description                                                                                 |
-|-----------------------|---------------------------------------------------------------------------------------------|
+| --------------------- | ------------------------------------------------------------------------------------------- |
 | `/set-channel`        | Set the current channel as the haiku channel.                                               |
 | `/set-emoji`          | Set the emoji displayed when a haiku is detected, for your user. Overrides the guild emoji. |
 | `/set-guild-emoji`    | Set the emoji displayed when a haiku is detected, for the guild.                            |

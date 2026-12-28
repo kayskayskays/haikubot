@@ -21,7 +21,8 @@ export class CmdListSyllableCountOverrides extends Command<ChatInputCommandInter
     interaction: ChatInputCommandInteraction,
     store: GuildStore,
   ): Promise<void> {
-    const response = store.syllableOverrides
+    const response = store
+      .syllableOverrides()
       .listOverrides()
       .map((override) => `**${override.word}** -> ${override.syllables}`)
       .join('\n');

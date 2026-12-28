@@ -142,4 +142,19 @@ export class SqliteClient
       )
       .run(userId, this._guildId, settings.emoji);
   }
+
+  deleteGuild(): void {
+    this._db.transaction(() => {
+      const db = this._db;
+      const guildId = this._guildId;
+
+      db.prepare(`DELETE FROM user_settings WHERE guild_id = ?`).run(guildId);
+
+      db.prepare(`DELETE FROM syllable_overrides WHERE guild_id = ?`).run(
+        guildId,
+      );
+
+      db.prepare(`DELETE FROM guild_settings WHERE guild_id = ?`).run(guildId);
+    });
+  }
 }

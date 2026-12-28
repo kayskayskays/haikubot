@@ -30,7 +30,7 @@ export class CmdCountSyllables extends Command<MessageContextMenuCommandInteract
     }
 
     await interaction.reply({
-      content: `${countSyllables(store.syllableOverrides, content)} syllables.`,
+      content: `${countSyllables(store.syllableOverrides(), content)} syllables.`,
       flags: MessageFlags.Ephemeral,
     });
   }

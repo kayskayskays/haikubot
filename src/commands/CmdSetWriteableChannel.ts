@@ -18,7 +18,7 @@ export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction>
     store: GuildStore,
   ): Promise<void> {
     const channelId = interaction.channelId;
-    const settingsRepo = store.guildSettingsRepo;
+    const settingsRepo = store.guildSettingsRepo();
 
     settingsRepo.setGuildSettings({
       ...settingsRepo.guildSettings(),

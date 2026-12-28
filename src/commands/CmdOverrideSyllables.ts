@@ -39,7 +39,7 @@ export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
     const word = interaction.options.getString('word', true);
     const count = interaction.options.getInteger('count', true);
 
-    store.syllableOverrides.overrideSyllables(word, count);
+    store.syllableOverrides().overrideSyllables(word, count);
 
     await interaction.reply({
       content: `**${word}** → ${count} syllable(s)`,

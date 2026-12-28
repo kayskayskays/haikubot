@@ -17,7 +17,7 @@ export class CmdSetGuildEmoji extends CmdSetEmoji {
   }
 
   setEmoji(store: GuildStore, emoji: string): string | null {
-    const guildSettingsRepo = store.guildSettingsRepo;
+    const guildSettingsRepo = store.guildSettingsRepo();
 
     const guildSettings = guildSettingsRepo.guildSettings();
     const oldEmoji = guildSettings.emoji;
