@@ -6,9 +6,9 @@ import {
   SlashCommandBuilder,
 } from 'discord.js';
 
-export class CmdUpdateSyllableCount extends Command<ChatInputCommandInteraction> {
+export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
   name(): string {
-    return 'update-syllable-count';
+    return 'override-syllables';
   }
 
   data(): ApplicationCommandDataResolvable {
