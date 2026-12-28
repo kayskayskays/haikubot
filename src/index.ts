@@ -23,8 +23,9 @@ const createBot = () => {
     const sqliteClient = new SqliteClient(db, id);
 
     return {
-      settingsRepo: sqliteClient,
       syllableOverrides: sqliteClient,
+      guildSettingsRepo: sqliteClient,
+      userSettingsRepo: sqliteClient,
     };
   });
 

@@ -20,7 +20,7 @@ export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction>
       return;
     }
 
-    const settingsRepo = store.settingsRepo;
+    const settingsRepo = store.guildSettingsRepo;
 
     settingsRepo.setGuildSettings({
       ...settingsRepo.guildSettings(),

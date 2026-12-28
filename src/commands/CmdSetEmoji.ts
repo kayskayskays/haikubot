@@ -45,7 +45,7 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
       return;
     }
 
-    const settingsRepo = store.settingsRepo;
+    const settingsRepo = store.guildSettingsRepo;
     const oldSettings = settingsRepo.guildSettings();
     const oldEmoji = oldSettings.emoji ?? FISH;
 

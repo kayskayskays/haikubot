@@ -5,9 +5,13 @@ import {
 } from '../GuildSettingsRepository.js';
 import Database from 'better-sqlite3';
 import { readFileSync } from 'node:fs';
+import {
+  UserSettings,
+  UserSettingsRepository,
+} from '../UserSettingsRepository.js';
 
 export class SqliteClient
-  implements SyllableOverrides, GuildSettingsRepository
+  implements SyllableOverrides, GuildSettingsRepository, UserSettingsRepository
 {
   static open(path: string): Database.Database {
     const db = new Database(path);
@@ -24,40 +28,6 @@ export class SqliteClient
     private readonly _db: Database.Database,
     private readonly _guildId: string,
   ) {}
-
-  guildSettings(): GuildSettings {
-    return (
-      this._db
-        .prepare<[string], GuildSettings>(
-          `
-                SELECT
-                    channel_id AS channelId,
-                    emoji
-                FROM guild_settings
-                WHERE guild_id = ?
-            `,
-        )
-        .get(this._guildId) ?? {
-        channelId: null,
-        emoji: null,
-      }
-    );
-  }
-
-  setGuildSettings(settings: GuildSettings): void {
-    this._db
-      .prepare(
-        `
-                INSERT INTO guild_settings (guild_id, channel_id, emoji)
-                VALUES (?, ?, ?)
-                ON CONFLICT (guild_id)
-                DO UPDATE SET
-                    channel_id = excluded.channel_id,
-                    emoji = excluded.emoji
-            `,
-      )
-      .run(this._guildId, settings.channelId, settings.emoji);
-  }
 
   syllables(word: string): number | null {
     const row = this._db
@@ -107,5 +77,68 @@ export class SqliteClient
             `,
       )
       .all(this._guildId);
+  }
+
+  guildSettings(): GuildSettings {
+    return (
+      this._db
+        .prepare<[string], GuildSettings>(
+          `
+                SELECT
+                    channel_id AS channelId,
+                    emoji
+                FROM guild_settings
+                WHERE guild_id = ?
+            `,
+        )
+        .get(this._guildId) ?? {
+        channelId: null,
+        emoji: null,
+      }
+    );
+  }
+
+  setGuildSettings(settings: GuildSettings): void {
+    this._db
+      .prepare(
+        `
+                INSERT INTO guild_settings (guild_id, channel_id, emoji)
+                VALUES (?, ?, ?)
+                ON CONFLICT (guild_id)
+                DO UPDATE SET
+                    channel_id = excluded.channel_id,
+                    emoji = excluded.emoji
+            `,
+      )
+      .run(this._guildId, settings.channelId, settings.emoji);
+  }
+
+  userSettings(userId: string): UserSettings {
+    return (
+      this._db
+        .prepare<[string, string], UserSettings>(
+          `
+                SELECT emoji
+                WHERE guild_id = ? AND user_id = ?
+            `,
+        )
+        .get(this._guildId, userId) ?? {
+        emoji: null,
+      }
+    );
+  }
+
+  setUserSettings(userId: string, settings: UserSettings): void {
+    this._db
+      .prepare(
+        `
+                INSERT INTO user_settings (user_id, guild_id, emoji)
+                VALUES (?, ?, ?)
+                ON CONFLICT (user_id, guild_id)
+                DO UPDATE SET
+                    emoji = excluded.emoji
+            `,
+      )
+      .run(userId, this._guildId, settings.emoji);
   }
 }

@@ -1,7 +1,9 @@
 import { SyllableOverrides } from './SyllableOverrides.js';
 import { GuildSettingsRepository } from './GuildSettingsRepository.js';
+import { UserSettingsRepository } from './UserSettingsRepository.js';
 
 export type GuildStore = Readonly<{
   syllableOverrides: SyllableOverrides;
-  settingsRepo: GuildSettingsRepository;
+  guildSettingsRepo: GuildSettingsRepository;
+  userSettingsRepo: UserSettingsRepository;
 }>;

@@ -2,7 +2,7 @@ import { ChannelType, EmbedBuilder, Events, Message } from 'discord.js';
 import { Haiku, parseHaiku } from '../haiku/haiku.js';
 import { Haikubot } from './Haikubot.js';
 import { FISH } from '../util/fish.js';
-import { CommandRegistry } from "../commands/CommandRegistry.js";
+import { CommandRegistry } from '../commands/CommandRegistry.js';
 
 const onLogin = (bot: Haikubot) => {
   const client = bot.client();
@@ -31,7 +31,7 @@ const onMessage = (bot: Haikubot) => {
       return;
     }
 
-    const guildSettings = store.settingsRepo.guildSettings();
+    const guildSettings = store.guildSettingsRepo.guildSettings();
 
     const channelId = guildSettings.channelId;
     if (!channelId) {
@@ -66,40 +66,40 @@ const onMessage = (bot: Haikubot) => {
 };
 
 const buildHaikuEmbedding = (msg: Message, emoji: string, haiku: Haiku) =>
-    new EmbedBuilder()
-        .setAuthor({
-            name: msg.author.displayName,
-            iconURL: msg.author.displayAvatarURL(),
-        })
-        .setTitle(`${emoji} Haiku Detected ${emoji}`)
-        .setURL(msg.url)
-        .setDescription(
-            [
-                haiku.firstLine.join(' '),
-                haiku.secondLine.join(' '),
-                haiku.thirdLine.join(' '),
-            ].join('\n'),
-        )
-        .setTimestamp(msg.createdAt);
+  new EmbedBuilder()
+    .setAuthor({
+      name: msg.author.displayName,
+      iconURL: msg.author.displayAvatarURL(),
+    })
+    .setTitle(`${emoji} Haiku Detected ${emoji}`)
+    .setURL(msg.url)
+    .setDescription(
+      [
+        haiku.firstLine.join(' '),
+        haiku.secondLine.join(' '),
+        haiku.thirdLine.join(' '),
+      ].join('\n'),
+    )
+    .setTimestamp(msg.createdAt);
 
 const onInteraction = (bot: Haikubot, registry: CommandRegistry) => {
-    const client = bot.client();
+  const client = bot.client();
 
-    client.on(Events.InteractionCreate, async (interaction) => {
-        if (!interaction.isCommand()) {
-            return;
-        }
+  client.on(Events.InteractionCreate, async (interaction) => {
+    if (!interaction.isCommand()) {
+      return;
+    }
 
-        try {
-            await registry.executeMatching(interaction.commandName, interaction);
-        } catch (e) {
-            console.error(`Command ${interaction.commandName} failed:`, e);
-        }
-    });
+    try {
+      await registry.executeMatching(interaction.commandName, interaction);
+    } catch (e) {
+      console.error(`Command ${interaction.commandName} failed:`, e);
+    }
+  });
 };
 
 export const registerHandlers = (bot: Haikubot, registry: CommandRegistry) => {
   onLogin(bot);
   onMessage(bot);
-  onInteraction(bot, registry)
+  onInteraction(bot, registry);
 };
