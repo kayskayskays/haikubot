@@ -5,10 +5,6 @@ import { Haikubot } from './client/Haikubot.js';
 import { registerHandlers } from './client/handlers.js';
 import { COMMANDS } from './util/all-commands.js';
 import { SqliteClient } from './db/sqlite/SqliteClient.js';
-import { GuildStore } from './db/GuildStore.js';
-import { GuildSettingsRepository } from './db/GuildSettingsRepository.js';
-import { SyllableOverrides } from './db/SyllableOverrides.js';
-import { UserSettingsRepository } from './db/UserSettingsRepository.js';
 
 const DB = 'haikubot.db';
 
@@ -23,29 +19,8 @@ const createBot = () => {
 
   const db = SqliteClient.open(DB);
 
-  const bot = new Haikubot(client, (guildId) => {
-    const sqliteClient = new SqliteClient(db, guildId);
-
-    return new (class implements GuildStore {
-      syllableOverrides(): SyllableOverrides {
-        return sqliteClient;
-      }
-
-      guildSettingsRepo(): GuildSettingsRepository {
-        return sqliteClient;
-      }
-      userSettingsRepo(): UserSettingsRepository {
-        return sqliteClient;
-      }
-
-      delete(): void {
-        sqliteClient.deleteGuild();
-      }
-    })();
-  });
-
+  const bot = new Haikubot(client, (guildId) => new SqliteClient(db, guildId));
   const registry = new CommandRegistry(COMMANDS);
-  registry.setHaikubot(bot);
 
   registerHandlers(bot, registry);
 

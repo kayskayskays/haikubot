@@ -9,9 +9,14 @@ import {
   UserSettings,
   UserSettingsRepository,
 } from '../UserSettingsRepository.js';
+import { GuildStore } from '../GuildStore.js';
 
 export class SqliteClient
-  implements SyllableOverrides, GuildSettingsRepository, UserSettingsRepository
+  implements
+    SyllableOverrides,
+    GuildSettingsRepository,
+    UserSettingsRepository,
+    GuildStore
 {
   static open(path: string): Database.Database {
     const db = new Database(path);
@@ -28,6 +33,22 @@ export class SqliteClient
     private readonly _db: Database.Database,
     private readonly _guildId: string,
   ) {}
+
+  syllableOverrides(): SyllableOverrides {
+    return this;
+  }
+
+  guildSettingsRepo(): GuildSettingsRepository {
+    return this;
+  }
+
+  userSettingsRepo(): UserSettingsRepository {
+    return this;
+  }
+
+  delete(): void {
+    this.deleteGuild();
+  }
 
   syllables(word: string): number | null {
     const row = this._db

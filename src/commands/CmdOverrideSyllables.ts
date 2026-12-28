@@ -1,9 +1,9 @@
 import { Command } from './Command.js';
 import {
-    ApplicationCommandDataResolvable,
-    ChatInputCommandInteraction,
-    PermissionFlagsBits,
-    SlashCommandBuilder,
+  ApplicationCommandDataResolvable,
+  ChatInputCommandInteraction,
+  PermissionFlagsBits,
+  SlashCommandBuilder,
 } from 'discord.js';
 import { GuildStore } from '../db/GuildStore.js';
 
