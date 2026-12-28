@@ -27,7 +27,7 @@ export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
           .setName('count')
           .setDescription('Syllable count.')
           .setRequired(true)
-          .setMinValue(0),
+          .setMinValue(1),
       )
       .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild);
   }
