@@ -119,6 +119,7 @@ export class SqliteClient
         .prepare<[string, string], UserSettings>(
           `
                 SELECT emoji
+                FROM user_settings
                 WHERE guild_id = ? AND user_id = ?
             `,
         )
