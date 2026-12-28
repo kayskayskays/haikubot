@@ -25,7 +25,7 @@ export class CommandRegistry {
     name: string,
     interaction: CommandInteraction,
   ): Promise<void> {
-    this._registry.get(name)?.execute(interaction);
+    return this._registry.get(name)?.execute(interaction);
   }
 
   async deployAll(token: string): Promise<void> {
