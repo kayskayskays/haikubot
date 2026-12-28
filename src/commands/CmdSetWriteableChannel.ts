@@ -1,5 +1,6 @@
 import { Command } from './Command.js';
 import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction> {
   name(): string {
@@ -12,14 +13,11 @@ export class CmdSetWriteableChannel extends Command<ChatInputCommandInteraction>
       .setDescription('Sets the current channel for the bot to write to.');
   }
 
-  async execute(interaction: ChatInputCommandInteraction): Promise<void> {
+  async executeWithStore(
+    interaction: ChatInputCommandInteraction,
+    store: GuildStore,
+  ): Promise<void> {
     const channelId = interaction.channelId;
-
-    const store = this.guildStore(interaction);
-    if (!store) {
-      return;
-    }
-
     const settingsRepo = store.guildSettingsRepo;
 
     settingsRepo.setGuildSettings({

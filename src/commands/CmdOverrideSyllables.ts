@@ -5,6 +5,7 @@ import {
   PermissionFlagsBits,
   SlashCommandBuilder,
 } from 'discord.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
   name(): string {
@@ -31,14 +32,12 @@ export class CmdOverrideSyllables extends Command<ChatInputCommandInteraction> {
       .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild);
   }
 
-  async execute(interaction: ChatInputCommandInteraction): Promise<void> {
+  async executeWithStore(
+    interaction: ChatInputCommandInteraction,
+    store: GuildStore,
+  ): Promise<void> {
     const word = interaction.options.getString('word', true);
     const count = interaction.options.getInteger('count', true);
-
-    const store = this.guildStore(interaction);
-    if (!store) {
-      return;
-    }
 
     store.syllableOverrides.overrideSyllables(word, count);
 

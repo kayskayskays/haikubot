@@ -1,23 +1,22 @@
-import { Command } from './Command.js';
+import { Command } from '../Command.js';
 import {
-  ApplicationCommandDataResolvable,
   ChatInputCommandInteraction,
   Guild,
   MessageFlags,
   parseEmoji,
   SlashCommandBuilder,
+  SlashCommandOptionsOnlyBuilder,
 } from 'discord.js';
-import { FISH } from '../util/fish.js';
+import { GuildStore } from '../../db/GuildStore.js';
+import { FISH } from '../../util/fish.js';
 
-export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
+export abstract class CmdSetEmoji<
+  S = void,
+> extends Command<ChatInputCommandInteraction> {
   private static readonly UNICODE_EMOJI = /^\p{RGI_Emoji}$/v;
   private static readonly GUILD_EMOJI = /^<a?:\w+:\d+>$/;
 
-  name(): string {
-    return 'set-emoji';
-  }
-
-  data(): ApplicationCommandDataResolvable {
+  data(): SlashCommandOptionsOnlyBuilder {
     return new SlashCommandBuilder()
       .setName(this.name())
       .setDescription('Set the emoji to be used when haikus are detected.')
@@ -26,13 +25,27 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
       );
   }
 
-  async execute(interaction: ChatInputCommandInteraction): Promise<void> {
+  abstract setEmoji(
+    guildStore: GuildStore,
+    emoji: string,
+    state: S,
+  ): string | null;
+
+  protected abstract restoreStateFromInteraction(
+    interaction: ChatInputCommandInteraction,
+  ): S;
+
+  protected isEphemeral(): boolean {
+    return false;
+  }
+
+  async executeWithStore(
+    interaction: ChatInputCommandInteraction,
+    store: GuildStore,
+  ): Promise<void> {
     const input = interaction.options.getString('emoji', true).trim();
 
-    const store = this.guildStore(interaction);
-    if (!store) {
-      return;
-    }
+    const state = this.restoreStateFromInteraction(interaction);
 
     const emoji = await CmdSetEmoji.emoji(input, interaction.guild);
     if (!emoji) {
@@ -45,17 +58,11 @@ export class CmdSetEmoji extends Command<ChatInputCommandInteraction> {
       return;
     }
 
-    const settingsRepo = store.guildSettingsRepo;
-    const oldSettings = settingsRepo.guildSettings();
-    const oldEmoji = oldSettings.emoji ?? FISH;
-
-    settingsRepo.setGuildSettings({
-      ...oldSettings,
-      emoji,
-    });
+    const oldEmoji = this.setEmoji(store, emoji, state) ?? FISH;
 
     await interaction.reply({
       content: `${oldEmoji} → ${emoji}`,
+      flags: this.isEphemeral() ? MessageFlags.Ephemeral : undefined,
     });
   }
 

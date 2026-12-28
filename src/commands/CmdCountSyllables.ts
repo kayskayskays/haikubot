@@ -18,7 +18,7 @@ export class CmdCountSyllables extends Command<MessageContextMenuCommandInteract
       .setType(ApplicationCommandType.Message);
   }
 
-  async execute(
+  async executeWithStore(
     interaction: MessageContextMenuCommandInteraction,
   ): Promise<void> {
     const msg = interaction.targetMessage;

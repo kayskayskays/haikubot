@@ -4,6 +4,7 @@ import {
   MessageFlags,
   SlashCommandBuilder,
 } from 'discord.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export class CmdListSyllableCountOverrides extends Command<ChatInputCommandInteraction> {
   name(): string {
@@ -16,12 +17,10 @@ export class CmdListSyllableCountOverrides extends Command<ChatInputCommandInter
       .setDescription('Lists all syllable count overrides.');
   }
 
-  async execute(interaction: ChatInputCommandInteraction): Promise<void> {
-    const store = this.guildStore(interaction);
-    if (!store) {
-      return;
-    }
-
+  async executeWithStore(
+    interaction: ChatInputCommandInteraction,
+    store: GuildStore,
+  ): Promise<void> {
     const response = store.syllableOverrides
       .listOverrides()
       .map((override) => `**${override.word}** -> ${override.syllables}`)

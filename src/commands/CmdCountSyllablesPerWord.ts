@@ -6,6 +6,7 @@ import {
 } from 'discord.js';
 import { Command } from './Command.js';
 import { extractCountedWords, sumSyllables } from '../haiku/words.js';
+import { GuildStore } from '../db/GuildStore.js';
 
 export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandInteraction> {
   name(): string {
@@ -18,16 +19,12 @@ export class CmdCountSyllablesPerWord extends Command<MessageContextMenuCommandI
       .setType(ApplicationCommandType.Message);
   }
 
-  async execute(
+  async executeWithStore(
     interaction: MessageContextMenuCommandInteraction,
+    store: GuildStore,
   ): Promise<void> {
     const msg = interaction.targetMessage;
     const content = msg.content;
-
-    const store = this.guildStore(interaction);
-    if (!store) {
-      return;
-    }
 
     const wordsWithSyllables = extractCountedWords(
       store.syllableOverrides,

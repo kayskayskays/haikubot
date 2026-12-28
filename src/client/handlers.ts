@@ -32,6 +32,7 @@ const onMessage = (bot: Haikubot) => {
     }
 
     const guildSettings = store.guildSettingsRepo.guildSettings();
+    const userSettings = store.userSettingsRepo.userSettings(msg.author.id);
 
     const channelId = guildSettings.channelId;
     if (!channelId) {
@@ -56,7 +57,7 @@ const onMessage = (bot: Haikubot) => {
       await msg.react(emoji);
     }
 
-    const emoji = guildSettings.emoji ?? FISH;
+    const emoji = userSettings.emoji ?? guildSettings.emoji ?? FISH; // lol
     const embedding = buildHaikuEmbedding(msg, emoji, haiku);
 
     if (channel?.type === ChannelType.GuildText) {

@@ -3,7 +3,8 @@ import { CmdCountSyllablesPerWord } from '../commands/CmdCountSyllablesPerWord.j
 import { CmdSetWriteableChannel } from '../commands/CmdSetWriteableChannel.js';
 import { CmdOverrideSyllables } from '../commands/CmdOverrideSyllables.js';
 import { CmdListSyllableCountOverrides } from '../commands/CmdListSyllableCountOverrides.js';
-import { CmdSetEmoji } from '../commands/CmdSetEmoji.js';
+import { CmdSetUserEmoji } from '../commands/emoji/CmdSetUserEmoji.js';
+import { CmdSetGuildEmoji } from '../commands/emoji/CmdSetGuildEmojis.js';
 
 export const COMMANDS = [
   new CmdCountSyllables(),
@@ -11,5 +12,6 @@ export const COMMANDS = [
   new CmdSetWriteableChannel(),
   new CmdOverrideSyllables(),
   new CmdListSyllableCountOverrides(),
-  new CmdSetEmoji(),
+  new CmdSetUserEmoji(),
+  new CmdSetGuildEmoji(),
 ];

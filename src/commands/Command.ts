@@ -37,5 +37,17 @@ export abstract class Command<T extends CommandInteraction> {
 
   abstract data(): ApplicationCommandDataResolvable;
 
-  abstract execute(interaction: T): Promise<void>;
+  async execute(interaction: T): Promise<void> {
+    const guildStore = this.guildStore(interaction);
+    if (!guildStore) {
+      return;
+    }
+
+    return this.executeWithStore(interaction, guildStore);
+  }
+
+  protected abstract executeWithStore(
+    interaction: T,
+    guildStore: GuildStore,
+  ): Promise<void>;
 }
