@@ -1,5 +1,6 @@
 .env
-result
+result/
 dist/
 node_modules/
-syllables.db
+*.db
+.idea/
